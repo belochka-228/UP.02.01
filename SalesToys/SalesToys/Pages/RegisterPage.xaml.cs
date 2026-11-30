@@ -41,12 +41,12 @@ namespace SalesToys.Pages
             var human = Core.Context.Users.Any(u => u.Login == login);
             if (human)
             {
-                MessageBox.Show("Пользователь с данным логином существует!", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+                Message.MessageHelper.ShowError("Пользователь с данным логином существует!");
                 return;
             }
             if(password != password2)
             {
-                MessageBox.Show("Пароли не совпадают!", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+                Message.MessageHelper.ShowError("Пароли не совпадают!");
             }
             var newUser = new Users
             {
@@ -59,11 +59,11 @@ namespace SalesToys.Pages
             try
             {
                 Core.Context.SaveChanges();
-                MessageBox.Show("Успешная регистрация, теперь войдите!", "Успешно", MessageBoxButton.OK, MessageBoxImage.Information);
+                Message.MessageHelper.ShowInfo("Успешная регистрация, теперь войдите!");
             }
             catch(Exception ex)
             {
-                MessageBox.Show($"Ошибка при сохранении: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                Message.MessageHelper.ShowError($"Ошибка при сохранении: {ex.Message}");
             }
             NavigationService.Navigate(new LoginPage());
         }

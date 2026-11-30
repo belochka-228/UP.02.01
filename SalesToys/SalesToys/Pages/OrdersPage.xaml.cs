@@ -62,7 +62,7 @@ namespace SalesToys.Pages
                 Message.MessageHelper.ShowError("Сначала выберите заказ!");
                 return;
             }
-            if (MessageBox.Show($"Вы уверены в удалении заказа №{order.IDOrder}?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+            if (Message.MessageHelper.ShowConfirmation($"Вы уверены в удалении заказа №{order.IDOrder}?"))
             {
                 try
                 {
@@ -71,12 +71,12 @@ namespace SalesToys.Pages
                     Core.Context.Orders.Remove(order);
 
                     Core.Context.SaveChanges();
-                    MessageBox.Show($"Заказ {order.IDOrder} успешно удалён");
+                    Message.MessageHelper.ShowInfo($"Заказ {order.IDOrder} успешно удалён");
                     LoadData();
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Ошибка при удалении: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                    Message.MessageHelper.ShowError($"Ошибка при удалении: {ex.Message}");
                 }
             }
         }

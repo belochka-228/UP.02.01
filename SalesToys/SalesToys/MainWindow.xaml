@@ -5,6 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:SalesToys"
         mc:Ignorable="d"
+        Background="{StaticResource BrushSecondaryBackground}"
+        FontFamily="{StaticResource FontArial}"
         Icon="/Image/icon.ico"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
@@ -13,20 +15,26 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <Grid Grid.Row="0" Margin="0,10">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <StackPanel Grid.Column="0" >
-                    <TextBlock x:Name="txtFIO" HorizontalAlignment="Left" FontSize="18" Margin="5" VerticalAlignment="Center"/>
-                </StackPanel>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
 
-            <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Content="Назад" Width="100" x:Name="btn_Back" Click="dtn_Back_Click" HorizontalAlignment="Right" Margin="5"/>
-                <Button x:Name="BtnButton" Content="Выйти" Click="BtnBackLogin_Click" Width="100" Margin="5" Visibility="Visible"/>
+            <Button Grid.Column="0" x:Name="btn_Back" Content="Назад"
+            Background="{StaticResource BrushAccent}" Width="100"
+            Margin="5,0" Click="btn_Back_Click"/>
+
+            <TextBlock Grid.Column="1" x:Name="txtTitle"
+               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                <TextBlock x:Name="txtFIO" FontSize="18"
+                   VerticalAlignment="Center" Margin="5,0"/>
+                <Button x:Name="BtnExit" Content="Выйти"
+                Background="{StaticResource BrushAccent}" Width="100"
+                Margin="5,0" Click="BtnBackLogin_Click"/>
             </StackPanel>
-            <TextBlock Grid.Column="1" x:Name="txtTitle" HorizontalAlignment="Center" VerticalAlignment="Center"/>
         </Grid>
         <Frame Grid.Row="1" x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
     </Grid>

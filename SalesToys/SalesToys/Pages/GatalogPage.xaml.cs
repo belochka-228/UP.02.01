@@ -14,8 +14,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using static System.Net.Mime.MediaTypeNames;
-
+using SalesToys.Error;
 namespace SalesToys.Pages
 {
     /// <summary>
@@ -85,9 +84,6 @@ namespace SalesToys.Pages
                     $"{p.Category.CategoryTovara} {p.Description} ".ToLower();
                     return SearceWords.All(word => combinedText.Contains(word));
                 });
-                
-                //product = product.Where(p => p.Name.ToLower().Contains(Source) || p.Unit.ToLower().Contains(Source) || p.Suppliers.Supplier.ToLower().Contains(Source)
-                //|| p.Manufacturers.Manufacturer.ToLower().Contains(Source) || p.Category.CategoryTovara.ToLower().Contains(Source) ||p.Description.ToLower().Contains(Source));
             }
             if (!string.IsNullOrWhiteSpace(Sort))
             {
@@ -113,7 +109,6 @@ namespace SalesToys.Pages
             }
             lstTovar.ItemsSource = filteredList.ToList();
         }
-
         private void ItemBorder_Loaded(object sender, RoutedEventArgs e)
         {
             var border = sender as Border;
@@ -191,22 +186,22 @@ namespace SalesToys.Pages
             var product = lstTovar.SelectedItem as Products;
             if (product == null)
             {
-                MessageBox.Show("Сначала выберите товар!", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+                Message.MessageHelper.ShowError("Сначала выберите товар!");
                 return;
             }
 
-            if (MessageBox.Show($"Вы уверены в удалении товара \"{product.Name}\"?", "Подтверждение", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+            if (Message.MessageHelper.ShowConfirmation($"Вы уверены в удалении товара \"{product.Name}\"?"))
             {
                 try
                 {
                     Core.Context.Products.Remove(product);
                     Core.Context.SaveChanges();
-                    MessageBox.Show($"Товар {product.Name} успешно удален");
+                    Message.MessageHelper.ShowInfo($"Товар {product.Name} успешно удален");
                     LoadData();
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Ошибка: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                    Message.MessageHelper.ShowError($"Ошибка: {ex.Message}");
                 }
             }
         }

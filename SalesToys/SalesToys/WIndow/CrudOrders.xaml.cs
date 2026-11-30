@@ -11,6 +11,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using SalesToys.Error;
 
 namespace SalesToys.WIndow
 {
@@ -82,13 +83,13 @@ namespace SalesToys.WIndow
                 !dpOrderDate.SelectedDate.HasValue ||
                 !dpDeliveryDate.SelectedDate.HasValue)
             {
-                MessageBox.Show("Заполните все поля");
+                Message.MessageHelper.ShowError("Заполните все поля!");
                 return;
             }
 
             if (dpDeliveryDate.SelectedDate.Value.Date < dpOrderDate.SelectedDate.Value.Date)
             {
-                MessageBox.Show("Дата выдачи не может быть раньше даты заказа");
+                Message.MessageHelper.ShowError("Дата выдачи не может быть раньше даты заказа");
                 return;
             }
 
@@ -108,12 +109,12 @@ namespace SalesToys.WIndow
                 }
 
                 Core.Context.SaveChanges();
-                MessageBox.Show("Данные сохранены");
+                Message.MessageHelper.ShowInfo("Данные успешно сохранены!");
                 Close();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка при сохранении: {ex.Message}");
+                Message.MessageHelper.ShowError($"Ошибка при сохранении: {ex.Message}");
             }
         }
 

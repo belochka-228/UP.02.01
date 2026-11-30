@@ -64,17 +64,17 @@
                             <TextBlock x:Name="txtColvo" Text="{Binding Quantity, StringFormat=Количество на складе: {0} }"/>
                         </StackPanel>
                         <StackPanel Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center">
-                            <TextBlock Text="{Binding Discount}"/>
+                            <TextBlock Text="{Binding Discount, StringFormat={}{0}%}"/>
                         </StackPanel>
                     </Grid>
                   </Border>
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
-        <Button x:Name="btnOrder" Content="Заказы" Width="200" Margin="10" Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Center" Click="BtnOrders_Click" Visibility="Collapsed"/>
+        <Button x:Name="btnOrder" Content="Заказы" Background="{StaticResource BrushAccent}" Width="200" Margin="10" Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Center" Click="BtnOrders_Click" Visibility="Collapsed"/>
         <StackPanel x:Name="TovarPanel" Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10" Visibility="Collapsed">
-            <Button Content="Добавить товар" Width="200" Click="ButtonAddProduct_Click"/>
-            <Button Content="Удалить товар" Width="200" Click="ButtonDeleteProduct_Click"/>
+            <Button Content="Добавить товар" Background="{StaticResource BrushAccent}" Width="200" Click="ButtonAddProduct_Click"/>
+            <Button Content="Удалить товар" Background="{StaticResource BrushAccent}" Width="200" Click="ButtonDeleteProduct_Click"/>
         </StackPanel>
     </Grid>
 </Page>

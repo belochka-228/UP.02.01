@@ -32,7 +32,7 @@ namespace SalesToys
             if (UserData.users == null)
             {
                 txtFIO.Text = string.Empty;
-                BtnButton.Visibility = Visibility.Collapsed;
+                BtnExit.Visibility = Visibility.Collapsed;
                 if(e.Content is LoginPage || e.Content is RegisterPag)
                 {
                     btn_Back.Visibility = Visibility.Collapsed;
@@ -45,7 +45,7 @@ namespace SalesToys
             else
             {
                 txtFIO.Text = UserData.users.FIO;
-                BtnButton.Visibility = Visibility.Visible;
+                BtnExit.Visibility = Visibility.Visible;
                 btn_Back.Visibility = Visibility.Collapsed;
             }
         }
@@ -76,8 +76,7 @@ namespace SalesToys
                 MainFrame.Navigate(new LoginPage());
             }
         }
-
-        private void dtn_Back_Click(object sender, RoutedEventArgs e)
+        private void btn_Back_Click(object sender, RoutedEventArgs e)
         {
             MainFrame.GoBack();
         }

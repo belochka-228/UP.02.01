@@ -1,5 +1,9 @@
-﻿using System;
+﻿using Microsoft.Win32;
+using SalesToys;
+using SalesToys.Error;
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -10,9 +14,6 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using SalesToys;
-using Microsoft.Win32;
-using System.IO;
 
 namespace SalesToys.WIndow
 {
@@ -84,25 +85,25 @@ namespace SalesToys.WIndow
                 string.IsNullOrWhiteSpace(txtQuantity.Text) ||
                 string.IsNullOrWhiteSpace(txtDiscount.Text))
             {
-                MessageBox.Show("Заполните обязательные поля");
+                Message.MessageHelper.ShowError("Заполните обязательные поля!");
                 return;
             }
 
             if (!decimal.TryParse(txtPrice.Text, out decimal price) || price <= 0)
             {
-                MessageBox.Show("Цена должна быть числом больше 0");
+                Message.MessageHelper.ShowError("Цена должна быть числом больше 0");
                 return;
             }
 
             if (!int.TryParse(txtQuantity.Text, out int quantity) || quantity < 0)
             {
-                MessageBox.Show("Количество товара не может быть отрицательным");
+                Message.MessageHelper.ShowError("Количество товара не может быть отрицательным");
                 return;
             }
 
             if (!double.TryParse(txtDiscount.Text, out double discount) || discount < 0)
             {
-                MessageBox.Show("Скидка должна быть числом не меньше 0");
+                Message.MessageHelper.ShowError("Скидка должна быть числом не меньше 0");
                 return;
             }
 
@@ -124,7 +125,7 @@ namespace SalesToys.WIndow
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Ошибка при сохранении изображения: {ex.Message}");
+                    Message.MessageHelper.ShowError($"Ошибка при сохранении изображения: {ex.Message}");
                     return;
                 }
             }
@@ -149,12 +150,12 @@ namespace SalesToys.WIndow
             try
             {
                 Core.Context.SaveChanges();
-                MessageBox.Show("Данные сохранены");
+                Message.MessageHelper.ShowInfo("Данные успешно сохранены!");
                 Close();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка при сохранении: {ex.Message}");
+                Message.MessageHelper.ShowError($"Ошибка при сохранении: {ex.Message}");
             }
         }
 

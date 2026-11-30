@@ -23,6 +23,10 @@ namespace SalesToys.Error
             {
                 MessageBox.Show(message, "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
+            public static bool ShowConfirmation (string message)
+            {
+                return MessageBox.Show(message, "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+            }
         }
     }
 }
