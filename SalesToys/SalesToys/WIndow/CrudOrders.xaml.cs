@@ -94,6 +94,7 @@ namespace SalesToys.WIndow
 
             try
             {
+                _currentOrder.Artikul = txtArtikul.Text;
                 _currentOrder.IDStatus = (int)cmbStatus.SelectedValue;
                 _currentOrder.AddressPoint = (int)cmbPVZ.SelectedValue;
                 _currentOrder.OrderDate = dpOrderDate.SelectedDate.Value;

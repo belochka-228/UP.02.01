@@ -9,18 +9,20 @@ namespace SalesToys.Error
 {
     public static class Message
     {
-        public static void FillingInFields()
+        public static class MessageHelper
         {
-            MessageBox.Show("Заполните все поля!", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+            public static void ShowInfo(string message)
+            {
+                MessageBox.Show(message, "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            public static void ShowError(string message)
+            {
+                MessageBox.Show(message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            public static void ShowWarning(string message)
+            {
+                MessageBox.Show(message, "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
         }
-        public static void UserDoesNotExist()
-        {
-            MessageBox.Show("Пользователя с данным логином не существует!", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
-        }
-        public static void SuccessfulAuthorization()
-        {
-            MessageBox.Show("Успешный вход!", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
-        }
-
     }
 }

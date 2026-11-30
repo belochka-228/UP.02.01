@@ -15,6 +15,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using SalesToys.Error;
 
 namespace SalesToys.Pages
 {
@@ -42,8 +43,6 @@ namespace SalesToys.Pages
         }
         private void LoadData()
         {
-           // lstOrders.ItemsSource = Core.Context.OrderProduct.Include(op => op.Products).Include(op => op.Orders.PVZ).Include(op => op.Orders.Status).ToList();
-
             lstOrders.ItemsSource = Core.Context.Orders.ToList();
         }
 
@@ -57,24 +56,22 @@ namespace SalesToys.Pages
 
         private void ButtonDeleteOrder_Click(object sender, RoutedEventArgs e)
         {
-            if (lstOrders.SelectedItem == null)
+            var order = lstOrders.SelectedItem as Orders;
+            if (order == null)
             {
-                MessageBox.Show("Сначала выберите заказ!", "Ошибка");
+                Message.MessageHelper.ShowError("Сначала выберите заказ!");
                 return;
             }
-
-             var selectedOrder = lstOrders.SelectedItem as Orders;
-
-            if (MessageBox.Show($"Вы уверены в удалении заказа №{selectedOrder.IDOrder}?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+            if (MessageBox.Show($"Вы уверены в удалении заказа №{order.IDOrder}?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
             {
                 try
                 {
-                    var orderProducts = Core.Context.OrderProduct.Where(op => op.IDOrder == selectedOrder.IDOrder).ToList();
-                    //Core.Context.OrderProduct.RemoveRange(orderProducts);
-                    Core.Context.Orders.Remove(selectedOrder);
+                    var orderProducts = Core.Context.OrderProduct.Where(op => op.IDOrder == order.IDOrder).ToList();
+                    Core.Context.OrderProduct.RemoveRange(orderProducts);
+                    Core.Context.Orders.Remove(order);
 
                     Core.Context.SaveChanges();
-                    MessageBox.Show($"Заказ {selectedOrder.IDOrder} успешно удалён");
+                    MessageBox.Show($"Заказ {order.IDOrder} успешно удалён");
                     LoadData();
                 }
                 catch (Exception ex)
@@ -93,9 +90,11 @@ namespace SalesToys.Pages
         {
             if (UserData.users == null || UserData.users.IDRoles != 1)
                 return;
+
             var selectedTovar = lstOrders.SelectedItem as Orders;
             if (selectedTovar == null || selectedTovar == null)
                 return;
+
             var crudOrder = new CrudOrders(selectedTovar);
             crudOrder.ShowDialog();
             LoadData();

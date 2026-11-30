@@ -33,19 +33,18 @@ namespace SalesToys.Pages
 
             if(string.IsNullOrWhiteSpace(login) || string.IsNullOrWhiteSpace(password))
             {
-                Message.FillingInFields();
+                Message.MessageHelper.ShowError("Заполните все поля!");
                 return;
             }
             var human = Core.Context.Users.FirstOrDefault(u => u.Login == login && u.Password == password);
             if(human == null)
             {
-                Message.UserDoesNotExist();
+                Message.MessageHelper.ShowError("Неверный логин или пароль!");
                 return;
             }
 
             UserData.users = human;
             NavigationService.Navigate(new GatalogPage());
-            Message.SuccessfulAuthorization();
         }
 
         private void ButtonTovar_Click(object sender, RoutedEventArgs e)

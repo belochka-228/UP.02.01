@@ -35,7 +35,7 @@ namespace SalesToys.Pages
 
             if (string.IsNullOrWhiteSpace(fio) || string.IsNullOrWhiteSpace(login) || string.IsNullOrWhiteSpace(password) || string.IsNullOrWhiteSpace(password2))
             {
-                Message.FillingInFields();
+                Message.MessageHelper.ShowError("Заполните все поля!");
                 return;
             }
             var human = Core.Context.Users.Any(u => u.Login == login);
