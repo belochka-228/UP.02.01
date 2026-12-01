@@ -21,21 +21,18 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
-            <Button Grid.Column="0" x:Name="btn_Back" Content="Назад"
-            Background="{StaticResource BrushAccent}" Width="100"
-            Margin="5,0" Click="btn_Back_Click"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button x:Name="BtnExit" Content="Выйти" Background="{StaticResource BrushAccent}" Width="100" Margin="5,0" Click="BtnBackLogin_Click"/>
+                <Button Grid.Column="0" x:Name="btn_Back" Content="Назад" Background="{StaticResource BrushAccent}" Width="100" Margin="5,0" Click="btn_Back_Click"/>
+            </StackPanel>
 
             <TextBlock Grid.Column="1" x:Name="txtTitle"
                HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
             <StackPanel Grid.Column="2" Orientation="Horizontal">
-                <TextBlock x:Name="txtFIO" FontSize="18"
-                   VerticalAlignment="Center" Margin="5,0"/>
-                <Button x:Name="BtnExit" Content="Выйти"
-                Background="{StaticResource BrushAccent}" Width="100"
-                Margin="5,0" Click="BtnBackLogin_Click"/>
+                <TextBlock x:Name="txtFIO" FontSize="18" VerticalAlignment="Center" Margin="5,0"/>
             </StackPanel>
         </Grid>
-        <Frame Grid.Row="1" x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
+        <Frame Grid.Row="1" x:Name="MainFrame" NavigationUIVisibility="Hidden" Navigated="MainFrame_Navigated"/>
     </Grid>
 </Window>

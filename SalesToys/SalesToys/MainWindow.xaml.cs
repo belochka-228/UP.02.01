@@ -24,7 +24,7 @@ namespace SalesToys
         public MainWindow()
         {
             InitializeComponent();
-            MainFrame.Navigated += MainFrame_Navigated;
+            Manager.MainFrame = MainFrame;
             MainFrame.Navigate(new LoginPage());
         }
         private void MainFrame_Navigated(object sender, NavigationEventArgs e)
@@ -48,22 +48,23 @@ namespace SalesToys
                 BtnExit.Visibility = Visibility.Visible;
                 btn_Back.Visibility = Visibility.Collapsed;
             }
-        }
-        private void MainFrame_Navigating(object sender, NavigatingCancelEventArgs e)
-        {
-            var page = e.Content as Page;
-            string pageName = page.GetType().Name;
-            if (page != null)
+            if (e.Content is Page page)
             {
                 string title = "";
-
-                switch (pageName)
+                switch (page.GetType().Name)
                 {
-                    case "LoginPage": title = ""; break;
-                    case "RegisterPag": title = ""; break;
-                    case "CatalogPage": title = ""; break;
-                    case "_3RestoranPage": title = "Выбор ресторана"; break;
-                    case "_4HallPage": title = "Выбор зала"; break;
+                    case "AuthPage":
+                        title = "Авторизация";
+                        break;
+                    case "CatalogPage":
+                        title = "Каталог товаров";
+                        break;
+                    case "OrderPage":
+                        title = "Выбор ресторана";
+                        break;
+                    case "_4HallPage":
+                        title = "Выбор зала";
+                        break;
                 }
                 txtTitle.Text = title;
             }
