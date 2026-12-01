@@ -178,6 +178,7 @@ namespace SalesToys.Pages
             var crudProduct = new CrudProduct(null);
             crudProduct.ShowDialog();
 
+            
             LoadData();
         }
 

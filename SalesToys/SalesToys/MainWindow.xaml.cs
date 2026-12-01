@@ -33,7 +33,7 @@ namespace SalesToys
             {
                 txtFIO.Text = string.Empty;
                 BtnExit.Visibility = Visibility.Collapsed;
-                if(e.Content is LoginPage || e.Content is RegisterPag)
+                if(e.Content is LoginPage)
                 {
                     btn_Back.Visibility = Visibility.Collapsed;
                 }
@@ -53,17 +53,14 @@ namespace SalesToys
                 string title = "";
                 switch (page.GetType().Name)
                 {
-                    case "AuthPage":
+                    case "LoginPage":
                         title = "Авторизация";
                         break;
-                    case "CatalogPage":
+                    case "GatalogPage":
                         title = "Каталог товаров";
                         break;
-                    case "OrderPage":
+                    case "OrdersPage":
                         title = "Выбор ресторана";
-                        break;
-                    case "_4HallPage":
-                        title = "Выбор зала";
                         break;
                 }
                 txtTitle.Text = title;

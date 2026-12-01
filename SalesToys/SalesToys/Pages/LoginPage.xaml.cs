@@ -44,17 +44,12 @@ namespace SalesToys.Pages
             }
 
             UserData.users = human;
-            NavigationService.Navigate(new GatalogPage());
+            Manager.MainFrame.Navigate(new GatalogPage());
         }
 
         private void ButtonTovar_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService.Navigate(new GatalogPage());
-        }
-
-        private void RegisterLink_Click(object sender, RoutedEventArgs e)
-        {
-            NavigationService.Navigate(new RegisterPag());
+            Manager.MainFrame.Navigate(new GatalogPage());
         }
     }
 }

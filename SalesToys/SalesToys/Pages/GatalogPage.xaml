@@ -16,7 +16,7 @@
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <StackPanel x:Name="FilterPanel"  Orientation="Horizontal" Grid.Row="0" VerticalAlignment="Center" Visibility="Collapsed">
+        <StackPanel x:Name="FilterPanel" Margin="7"  Orientation="Horizontal" Grid.Row="0" VerticalAlignment="Center" Visibility="Collapsed">
             <TextBlock Text="Поиск: "/>
             <TextBox x:Name="txtSource" Width="150" TextChanged="txtSource_TextChanged"/>
             <TextBlock Text="Отсортировать по: " Margin="5,0"/>

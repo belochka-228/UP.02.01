@@ -13,7 +13,6 @@
     <Grid Margin="10">
         <Border CornerRadius="10" Background="{StaticResource BrushSecondaryBackground}" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="10">
             <StackPanel Orientation="Vertical">
-                <TextBlock Text="Авторизация" FontWeight="Bold" Margin="0,10"/>
                 <TextBlock Text="Введите логин"/>
                 <TextBox x:Name="txtLogin" Width="200"/>
                 <TextBlock Text="Введите пароль"/>
@@ -21,13 +20,6 @@
 
                 <Button Content="Войти" Click="ButtonAuth_Click" Margin="0,10"/>
                 <Button Content="Посмотреть товары" Click="ButtonTovar_Click"/>
-
-                <TextBlock Margin="0,10">
-                        Нет аккаунта? 
-                    <Hyperlink Click="RegisterLink_Click" Foreground="{StaticResource BrushAccent}">
-                        Зарегистрироваться
-                    </Hyperlink>    
-                </TextBlock>
             </StackPanel>
         </Border>
     </Grid>
