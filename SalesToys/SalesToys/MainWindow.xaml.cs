@@ -37,22 +37,21 @@ namespace SalesToys
             {
                 txtFIO.Text = string.Empty;
                 BtnExit.Visibility = Visibility.Collapsed;
-                if(e.Content is LoginPage)
-                {
-                    btn_Back.Visibility = Visibility.Collapsed;
-                }
-                else
-                {
-                    btn_Back.Visibility= Visibility.Visible;
-                }
             }
             else
             {
                 txtFIO.Text = UserData.users.FIO;
                 BtnExit.Visibility = Visibility.Visible;
+            }
+            if (MainFrame.CanGoBack && !(e.Content is LoginPage) && !(e.Content is GatalogPage))
+            {
+                btn_Back.Visibility = Visibility.Visible;
+            }
+            else
+            {
                 btn_Back.Visibility = Visibility.Collapsed;
             }
-            if(e.Content is Page page)
+            if (e.Content is Page page)
             {
                 Title = page.Title;
             }

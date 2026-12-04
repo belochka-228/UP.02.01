@@ -38,7 +38,6 @@
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
-        <Button Grid.Row="2" Content="Назад" Margin="10" Width="100" Click="BtnBack_Click" HorizontalAlignment="Left"/>
         <StackPanel x:Name="TovarPanel" Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10" Visibility="Collapsed">
             <Button Content="Добавить заказ" Background="{StaticResource BrushAccent}" Width="200" Click="ButtonAddOrder_Click"/>
             <Button Content="Удалить заказ" Background="{StaticResource BrushAccent}" Width="200" Click="ButtonDeleteOrder_Click"/>

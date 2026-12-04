@@ -82,11 +82,6 @@ namespace SalesToys.Pages
             }
         }
 
-        private void BtnBack_Click(object sender, RoutedEventArgs e)
-        {
-            NavigationService.GoBack();
-        }
-
         private void lstOrders_SelectionChanged(object sender, MouseButtonEventArgs e)
         {
             if (UserData.users == null || UserData.users.IDRoles != 1)

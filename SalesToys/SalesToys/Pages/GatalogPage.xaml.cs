@@ -210,7 +210,7 @@ namespace SalesToys.Pages
             }
         }
 
-        private void lstTovar_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void lstTovar_SelectionChanged(object sender, MouseButtonEventArgs e)
         {
             if (UserData.users == null || UserData.users.IDRoles != 1)
                 return;
