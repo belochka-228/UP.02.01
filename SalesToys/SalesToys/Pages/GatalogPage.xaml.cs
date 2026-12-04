@@ -17,9 +17,6 @@ using System.Windows.Shapes;
 using SalesToys.Error;
 namespace SalesToys.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для GatalogPage.xaml
-    /// </summary>
     public partial class GatalogPage : Page
     {
         private List<Products> _allProducts = new List<Products>();
@@ -109,6 +106,12 @@ namespace SalesToys.Pages
             }
             lstTovar.ItemsSource = filteredList.ToList();
         }
+        /// <summary>
+        /// Обрабатывает событие загрузки элемента Border и устанавливает цвет его фона 
+        /// в зависимости от наличия товара и размера скидки.
+        /// </summary>
+        /// <param name="sender">Источник события</param>
+        /// <param name="e">Данные события маршрутизации</param>
         private void ItemBorder_Loaded(object sender, RoutedEventArgs e)
         {
             var border = sender as Border;

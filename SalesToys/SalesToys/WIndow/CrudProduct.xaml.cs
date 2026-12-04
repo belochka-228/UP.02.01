@@ -17,9 +17,6 @@ using System.Windows.Media.Imaging;
 
 namespace SalesToys.WIndow
 {
-    /// <summary>
-    /// Логика взаимодействия для CrudProduct.xaml
-    /// </summary>
     public partial class CrudProduct : Window
     {
         private string _selectedNewFilePath = null; //путь к новому файлу
@@ -54,7 +51,6 @@ namespace SalesToys.WIndow
                 spID.Visibility = Visibility.Visible;
                 txtID.Text = _currentProduct.IDProduct.ToString();
                 txtImage.Text = _currentProduct.Image ?? string.Empty;
-                txtArtikul.Text = _currentProduct.Artikul ?? string.Empty;
                 txtName.Text = _currentProduct.Name;
                 cmbCategory.SelectedValue = _currentProduct.IDGategori;
                 txtDescription.Text = _currentProduct.Description;
@@ -70,13 +66,11 @@ namespace SalesToys.WIndow
                 spID.Visibility = Visibility.Collapsed;
                 txtUnit.Text = "шт.";
             }
-
         }
 
         private void BtnSave_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtArtikul.Text) ||
-                string.IsNullOrWhiteSpace(txtName.Text) ||
+            if (string.IsNullOrWhiteSpace(txtName.Text) ||
                 cmbCategory.SelectedValue == null ||
                 cmbManufacturer.SelectedValue == null ||
                 cmbSupplier.SelectedValue == null ||
@@ -117,11 +111,21 @@ namespace SalesToys.WIndow
                     }
                     string fileName = Path.GetFileName(_selectedNewFilePath);
                     string destinationPath = Path.Combine(_imagesFolder, fileName);
+                    if(!string.Equals(_currentSavedFilePath, "picture.png"))
+                    {
+                        string oldImagePath = Path.Combine(_imagesFolder, _currentSavedFilePath);
+                        if(File.Exists(oldImagePath) && !File.Equals(destinationPath, oldImagePath))
+                        {
+                            File.Delete(oldImagePath);
+                        }
+                    }
+                    var encoder = new JpegBitmapEncoder();
+                    encoder.Frames.Add(BitmapFrame.Create(ImgPreview.Source as BitmapImage));
 
-                    File.Copy(_selectedNewFilePath, destinationPath, overwrite: true);
-
-                    _currentSavedFilePath = fileName;
-                    _selectedNewFilePath = null;
+                    using (var stream = new FileStream(destinationPath, FileMode.Create, FileAccess.Write, FileShare.None))
+                    {
+                        encoder.Save(stream);
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -129,8 +133,6 @@ namespace SalesToys.WIndow
                     return;
                 }
             }
-
-            _currentProduct.Artikul = txtArtikul.Text.Trim();
             _currentProduct.Name = txtName.Text.Trim();
             _currentProduct.Description = txtDescription.Text.Trim();
             _currentProduct.Image = string.IsNullOrWhiteSpace(txtImage.Text) ? null : txtImage.Text.Trim();
@@ -179,6 +181,11 @@ namespace SalesToys.WIndow
                 DisplayImage(_selectedNewFilePath);
             }
         }
+        /// <summary>
+        /// Загружает изображение по указанному пути и отображает его в элементе предпросмотра <c>ImgPreview</c>.
+        /// Если путь пустой или файл не существует, очищает текущее изображение.
+        /// </summary>
+        /// <param name="FileName">Полный путь к файлу изображения.</param>
         private void DisplayImage(string FileName)
         {
             if(string.IsNullOrWhiteSpace(FileName) || !File.Exists(FileName))
@@ -186,13 +193,13 @@ namespace SalesToys.WIndow
                 ImgPreview.Source = null;
                 return;
             }
-            BitmapImage bitmap = new BitmapImage(); //контейнер для изображения
-            bitmap.BeginInit(); //настраиваем без загрузки
-            bitmap.UriSource = new Uri(FileName); //точный адрес изображения
-            bitmap.CacheOption = BitmapCacheOption.OnLoad; //загрузка в кеш
-            bitmap.EndInit(); // загрузка
+            BitmapImage bitmap = new BitmapImage();
+            bitmap.BeginInit();
+            bitmap.UriSource = new Uri(FileName);
+            bitmap.CacheOption = BitmapCacheOption.OnLoad;
+            bitmap.EndInit();
 
-            ImgPreview.Source = bitmap; //привязка
+            ImgPreview.Source = bitmap;
         }
     }
 }

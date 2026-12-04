@@ -16,16 +16,18 @@ using SalesToys.Error;
 
 namespace SalesToys.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для LoginPage.xaml
-    /// </summary>
     public partial class LoginPage : Page
     {
         public LoginPage()
         {
             InitializeComponent();
         }
-
+        /// <summary>
+        /// Обрабатывает нажатие кнопки авторизации: проверяет заполненность полей, 
+        /// ищет пользователя в базе данных и при успешном входе перенаправляет на страницу каталога
+        /// </summary>
+        /// <param name="sender">Источник события</param>
+        /// <param name="e">Данные события маршрутизации</param>
         private void ButtonAuth_Click(object sender, RoutedEventArgs e)
         {
             string login = txtLogin.Text.Trim();

@@ -13,12 +13,10 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using SalesToys.WIndow;
 
 namespace SalesToys
 {
-    /// <summary>
-    /// Логика взаимодействия для MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindow()
@@ -27,6 +25,12 @@ namespace SalesToys
             Manager.MainFrame = MainFrame;
             MainFrame.Navigate(new LoginPage());
         }
+        /// <summary>
+        /// Обновляет ФИО пользователя и видимость кнопок навигации при переходе между страницами.
+        /// Также обновляет Title
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Данные навигации.</param>
         private void MainFrame_Navigated(object sender, NavigationEventArgs e)
         {
             if (UserData.users == null)
@@ -48,22 +52,9 @@ namespace SalesToys
                 BtnExit.Visibility = Visibility.Visible;
                 btn_Back.Visibility = Visibility.Collapsed;
             }
-            if (e.Content is Page page)
+            if(e.Content is Page page)
             {
-                string title = "";
-                switch (page.GetType().Name)
-                {
-                    case "LoginPage":
-                        title = "Авторизация";
-                        break;
-                    case "GatalogPage":
-                        title = "Каталог товаров";
-                        break;
-                    case "OrdersPage":
-                        title = "Выбор ресторана";
-                        break;
-                }
-                txtTitle.Text = title;
+                Title = page.Title;
             }
         }
         private void BtnBackLogin_Click(object sender, RoutedEventArgs e)

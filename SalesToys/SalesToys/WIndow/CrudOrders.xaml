@@ -5,7 +5,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:SalesToys.WIndow"
         mc:Ignorable="d"
-        Title="CrudOrders" Height="450" Width="800">
+        FontFamily="{StaticResource FontArial}"
+        Background="{StaticResource BrushSecondaryBackground}"
+        Title="Редактирование/добавление заказов" Height="450" Width="800">
 
     <Grid Margin="20">
         <Border Width="500">

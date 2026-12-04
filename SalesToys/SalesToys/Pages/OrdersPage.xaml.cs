@@ -19,9 +19,6 @@ using SalesToys.Error;
 
 namespace SalesToys.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для OrdersPage.xaml
-    /// </summary>
     public partial class OrdersPage : Page
     {
         public OrdersPage()
@@ -53,7 +50,11 @@ namespace SalesToys.Pages
 
             LoadData();
         }
-
+        /// <summary>
+        /// Обрабатывает нажатие кнопки удаления заказа.
+        /// </summary>
+        /// <param name="sender">Источник события (кнопка удаления заказа).</param>
+        /// <param name="e">Данные события маршрутизации.</param>
         private void ButtonDeleteOrder_Click(object sender, RoutedEventArgs e)
         {
             var order = lstOrders.SelectedItem as Orders;

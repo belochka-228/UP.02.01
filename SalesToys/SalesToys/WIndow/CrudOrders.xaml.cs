@@ -15,9 +15,6 @@ using SalesToys.Error;
 
 namespace SalesToys.WIndow
 {
-    /// <summary>
-    /// Логика взаимодействия для CrudOrders.xaml
-    /// </summary>
     public partial class CrudOrders : Window
     {
         private Orders _currentOrder;
@@ -48,7 +45,11 @@ namespace SalesToys.WIndow
             cmbStatus.ItemsSource = Core.Context.Status.ToList();
             cmbPVZ.ItemsSource = Core.Context.PVZ.ToList();
         }
-
+        /// <summary>
+        /// Заполняет элементы управления формы данными текущего заказа <c>_currentOrder</c>.
+        /// Если даты заказа или доставки не заданы, устанавливает значения по умолчанию 
+        /// (сегодняшняя дата и +3 дня)
+        /// </summary>
         private void FillFields()
         {
             if (_currentOrder != null)
@@ -117,7 +118,6 @@ namespace SalesToys.WIndow
                 Message.MessageHelper.ShowError($"Ошибка при сохранении: {ex.Message}");
             }
         }
-
         private void BtnBack_Click(object sender, RoutedEventArgs e)
         {
             Close();

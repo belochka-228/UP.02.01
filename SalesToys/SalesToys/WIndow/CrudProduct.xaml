@@ -5,8 +5,10 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:SalesToys.WIndow"
         mc:Ignorable="d"
-        Background="{StaticResource BrushMainBackground}"
-        Title="CrudProduct" Height="600" Width="800">
+        Background="{StaticResource BrushSecondaryBackground}"
+        FontFamily="{StaticResource FontArial}"
+        Title="Редактирование/добавление товаров" Height="600" Width="800">
+    
     <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
         <Border Width="500">
             <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="650">
@@ -16,9 +18,6 @@
                         <TextBox x:Name="txtID" IsReadOnly="True"/>
                     </StackPanel>
 
-                    <TextBlock Text="Артикул товара"/>
-                    <TextBox x:Name="txtArtikul"/>
-                    
                     <StackPanel Orientation="Vertical">
                         <TextBlock Text="Фото товара"/>
                         <StackPanel Orientation="Horizontal">
