@@ -1,6 +1,6 @@
 ﻿USE [Toys3]
 GO
-/****** Object:  Table [dbo].[Category]    Script Date: 27.11.2026 15:11:44 ******/
+/****** Object:  Table [dbo].[Category]    Script Date: 09.12.2026 23:45:15 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -14,7 +14,7 @@ CREATE TABLE [dbo].[Category](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Manufacturers]    Script Date: 27.11.2026 15:11:44 ******/
+/****** Object:  Table [dbo].[Manufacturers]    Script Date: 09.12.2026 23:45:15 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -28,7 +28,7 @@ CREATE TABLE [dbo].[Manufacturers](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[OrderProduct]    Script Date: 27.11.2026 15:11:44 ******/
+/****** Object:  Table [dbo].[OrderProduct]    Script Date: 09.12.2026 23:45:15 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -44,19 +44,19 @@ CREATE TABLE [dbo].[OrderProduct](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Orders]    Script Date: 27.11.2026 15:11:44 ******/
+/****** Object:  Table [dbo].[Orders]    Script Date: 09.12.2026 23:45:15 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE [dbo].[Orders](
 	[IDOrder] [int] IDENTITY(1,1) NOT NULL,
-	[Artikul] [nvarchar](100) NOT NULL,
+	[Artikul] [nvarchar](100) NULL,
 	[OrderDate] [datetime] NOT NULL,
 	[DeliveryDate] [datetime] NOT NULL,
 	[AddressPoint] [int] NOT NULL,
 	[IDUsers] [int] NOT NULL,
-	[Kod] [int] NOT NULL,
+	[Kod] [int] NULL,
 	[IDStatus] [int] NOT NULL,
  CONSTRAINT [PK_Orders] PRIMARY KEY CLUSTERED 
 (
@@ -64,14 +64,14 @@ CREATE TABLE [dbo].[Orders](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Products]    Script Date: 27.11.2026 15:11:44 ******/
+/****** Object:  Table [dbo].[Products]    Script Date: 09.12.2026 23:45:15 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE [dbo].[Products](
 	[IDProduct] [int] IDENTITY(1,1) NOT NULL,
-	[Artikul] [nvarchar](255) NOT NULL,
+	[Artikul] [nvarchar](255) NULL,
 	[Name] [nvarchar](255) NOT NULL,
 	[Unit] [nvarchar](255) NOT NULL,
 	[Price] [float] NOT NULL,
@@ -88,7 +88,7 @@ CREATE TABLE [dbo].[Products](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[PVZ]    Script Date: 27.11.2026 15:11:44 ******/
+/****** Object:  Table [dbo].[PVZ]    Script Date: 09.12.2026 23:45:15 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -102,7 +102,7 @@ CREATE TABLE [dbo].[PVZ](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Roles]    Script Date: 27.11.2026 15:11:44 ******/
+/****** Object:  Table [dbo].[Roles]    Script Date: 09.12.2026 23:45:15 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -116,7 +116,7 @@ CREATE TABLE [dbo].[Roles](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Status]    Script Date: 27.11.2026 15:11:44 ******/
+/****** Object:  Table [dbo].[Status]    Script Date: 09.12.2026 23:45:15 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -130,7 +130,7 @@ CREATE TABLE [dbo].[Status](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Suppliers]    Script Date: 27.11.2026 15:11:44 ******/
+/****** Object:  Table [dbo].[Suppliers]    Script Date: 09.12.2026 23:45:15 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -144,7 +144,7 @@ CREATE TABLE [dbo].[Suppliers](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Users]    Script Date: 27.11.2026 15:11:44 ******/
+/****** Object:  Table [dbo].[Users]    Script Date: 09.12.2026 23:45:15 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -245,25 +245,25 @@ SET IDENTITY_INSERT [dbo].[Orders] OFF
 GO
 SET IDENTITY_INSERT [dbo].[Products] ON 
 GO
-INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (1, N'PMEZMH', N'Детский игровой набор машинок Щенячий патруль / Dogs mini . 9 героев + 9 инерфионных машинок', N'шт.', 1414, 1, 1, 1, 22, 50, N'Детский набор машинок с героями мультсериала «Щенячий патруль» подойдет как для мальчиков, так и для девочек. В детский набор входит 9 фигурок щенков спасателей.', N'/Image/1.JPG')
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (1, N'PMEZMH', N'Детский игровой набор машинок Щенячий патруль / Dogs mini . 9 героев + 9 инерфионных машинок', N'шт.', 1414, 1, 1, 1, 22, 50, N'Детский набор машинок с героями мультсериала «Щенячий патруль» подойдет как для мальчиков, так и для девочек. В детский набор входит 9 фигурок щенков спасателей.', N'1.JPG')
 GO
-INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (2, N'BPV4MM', N'Конструктор Гарри Поттер Сова Букля 630 деталей совместим с lego harry potter, лего совместимый)', N'шт.', 771, 2, 1, 2, 15, 26, N'Коллекционная модель Букля состоит из множества потрясающих элементов, а также специального механизма внутри. С его помощью можно плавно поднимать-опускать крылья птицы.', N'/Image/2.JPG')
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (2, N'BPV4MM', N'Конструктор Гарри Поттер Сова Букля 630 деталей совместим с lego harry potter, лего совместимый)', N'шт.', 771, 2, 1, 2, 15, 26, N'Коллекционная модель Букля состоит из множества потрясающих элементов, а также специального механизма внутри. С его помощью можно плавно поднимать-опускать крылья птицы.', N'2.JPG')
 GO
-INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (3, N'JVL42J', N'Музыкальные инструменты для детей, ксилофон, барабаны, развивающие игрушки, игрушки для детей', N'шт.', 2750, 2, 2, 3, 15, 0, N'Откройте мир музыки для вашего ребенка с этой уникашкой! Это многофункциональное музыкальное чудо объединяет в себе всё, что нужно для творческого развития.', N'/Image/3.JPG')
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (3, N'JVL42J', N'Музыкальные инструменты для детей, ксилофон, барабаны, развивающие игрушки, игрушки для детей', N'шт.', 2750, 2, 2, 3, 15, 0, N'Откройте мир музыки для вашего ребенка с этой уникашкой! Это многофункциональное музыкальное чудо объединяет в себе всё, что нужно для творческого развития.', N'3.JPG')
 GO
-INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (4, N'F895RB', N'Машинка игрушка диско шар светящаяся музыкальная', N'шт.', 368, 3, 1, 4, 6, 7, N'Светящаяся музыкальная машина с диско шаром переливается разными цветами, играет ритмичные мелодии, объезжает препятствия и крутится, поэтому с ней точно не будет скучно.', N'/Image/4.JPG')
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (4, N'F895RB', N'Машинка игрушка диско шар светящаяся музыкальная', N'шт.', 368, 3, 1, 4, 6, 7, N'Светящаяся музыкальная машина с диско шаром переливается разными цветами, играет ритмичные мелодии, объезжает препятствия и крутится, поэтому с ней точно не будет скучно.', N'4.JPG')
 GO
-INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (5, N'3XBOTN', N'Игровой набор Hot Wheels Action Loop Cyclone Challenge Track, с машинкой и удобным хранением, HTK16', N'шт.', 3426, 3, 2, 1, 10, 21, N'Игровой набор Hot Wheels Action Loop Cyclone Challenge Track - это уникальная игра, которая позволит вам испытать себя и своих друзей в скорости и ловкости. Этот набор состоит из металлической дорожки с циклоном, которая создает потрясающий эффект и добавляет дополнительную сложность в игру.', N'/Image/5.JPG')
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (5, N'3XBOTN', N'Игровой набор Hot Wheels Action Loop Cyclone Challenge Track, с машинкой и удобным хранением, HTK16', N'шт.', 3426, 3, 2, 1, 10, 21, N'Игровой набор Hot Wheels Action Loop Cyclone Challenge Track - это уникальная игра, которая позволит вам испытать себя и своих друзей в скорости и ловкости. Этот набор состоит из металлической дорожки с циклоном, которая создает потрясающий эффект и добавляет дополнительную сложность в игру.', N'5.JPG')
 GO
-INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (6, N'3L7RCZ', N'Игровой набор с деревянными машинками Стройплощадка Кран-Паркс, Junion', N'шт.', 7400, 3, 3, 1, 15, 0, N'Игровой набор «Стройплощадка Кран-Паркс Junion» — это большая игрушечная парковка с деревянными машинками и настоящим подъёмным краном, придуманная в Яндексе настоящими родителями.', N'/Image/6.JPG')
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (6, N'3L7RCZ', N'Игровой набор с деревянными машинками Стройплощадка Кран-Паркс, Junion', N'шт.', 7400, 3, 3, 1, 15, 0, N'Игровой набор «Стройплощадка Кран-Паркс Junion» — это большая игрушечная парковка с деревянными машинками и настоящим подъёмным краном, придуманная в Яндексе настоящими родителями.', N'6.JPG')
 GO
-INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (7, N'S72AM3', N'Синтезатор детский с микрофоном 61 клавиша', N'шт.', 1749, 4, 3, 3, 10, 35, N'Откройте для ребенка дверь в мир музыки с детским синтезатором! Этот компактный инструмент с микрофоном станет верным другом для юных музыкантов, помогая им развивать творческий потенциал и получать удовольствие от игры.', N'/Image/7.JPG')
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (7, N'S72AM3', N'Синтезатор детский с микрофоном 61 клавиша', N'шт.', 1749, 4, 3, 3, 10, 35, N'Откройте для ребенка дверь в мир музыки с детским синтезатором! Этот компактный инструмент с микрофоном станет верным другом для юных музыкантов, помогая им развивать творческий потенциал и получать удовольствие от игры.', N'7.JPG')
 GO
-INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (8, N'2G3280', N'Деревянный игровой набор JUNION Стройплощадка "Кран-Паркс" с подъёмным, строительным краном и машинками, 18 предметов, подвижные элементы', N'шт.', 1624, 5, 3, 1, 9, 20, N'Игровой набор «Стройплощадка Кран-Паркс Junion» — это большая игрушечная парковка с деревянными машинками и настоящим подъёмным краном, придуманная в Яндексе настоящими родителями.', N'/Image/8.JPG')
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (8, N'2G3280', N'Деревянный игровой набор JUNION Стройплощадка "Кран-Паркс" с подъёмным, строительным краном и машинками, 18 предметов, подвижные элементы', N'шт.', 1624, 5, 3, 1, 9, 20, N'Игровой набор «Стройплощадка Кран-Паркс Junion» — это большая игрушечная парковка с деревянными машинками и настоящим подъёмным краном, придуманная в Яндексе настоящими родителями.', N'8.JPG')
 GO
-INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (9, N'MIO8YV', N'Музыкальная игрушка интерактивная Пульт, детский прорезыватель для малышей', N'шт.', 305, 5, 2, 3, 9, 31, N'Музыкальная игрушка интерактивная Пульт, детский прорезыватель для малышей', N'/Image/9.JPG')
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (9, N'MIO8YV', N'Музыкальная игрушка интерактивная Пульт, детский прорезыватель для малышей', N'шт.', 305, 5, 2, 3, 9, 31, N'Музыкальная игрушка интерактивная Пульт, детский прорезыватель для малышей', N'9.JPG')
 GO
-INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (10, N'UER2QD', N'Большой набор опытов и экспериментов для детей 14 в 1', N'шт.', 2506, 5, 2, 1, 8, 27, N'Большой набор опытов и экспериментов для детей 14 в 1', N'/Image/10.JPG')
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (10, N'UER2QD', N'Большой набор опытов и экспериментов для детей 14 в 1', N'шт.', 2506, 5, 2, 1, 8, 27, N'Большой набор опытов и экспериментов для детей 14 в 1', N'10.JPG')
 GO
 SET IDENTITY_INSERT [dbo].[Products] OFF
 GO

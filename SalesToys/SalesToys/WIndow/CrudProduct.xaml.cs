@@ -46,7 +46,7 @@ namespace SalesToys.WIndow
             }
 
 
-            if (!string.IsNullOrWhiteSpace(_currentProduct.Artikul))
+            if (_currentProduct.IDProduct > 0)
             {
                 spID.Visibility = Visibility.Visible;
                 txtID.Text = _currentProduct.IDProduct.ToString();
@@ -105,16 +105,28 @@ namespace SalesToys.WIndow
             {
                 try
                 {
+                    if (!(ImgPreview.Source is BitmapImage previewBitmap))
+                    {
+                        Message.MessageHelper.ShowError("Не удалось загрузить изображение для сохранения.");
+                        return;
+                    }
+                    if (previewBitmap.PixelWidth > 300 || previewBitmap.PixelHeight > 200)
+                    {
+                        Message.MessageHelper.ShowError(
+                            $"Размер изображения ({previewBitmap.PixelWidth}x{previewBitmap.PixelHeight} px) превышает лимит 300x200 пикселей. Выберите другое изображение.");
+                        return;
+                    }
                     if (!Directory.Exists(_imagesFolder))
                     {
                         Directory.CreateDirectory(_imagesFolder);
                     }
                     string fileName = Path.GetFileName(_selectedNewFilePath);
                     string destinationPath = Path.Combine(_imagesFolder, fileName);
-                    if(!string.Equals(_currentSavedFilePath, "picture.png"))
+                    if (!string.IsNullOrWhiteSpace(_currentSavedFilePath) &&
+                    !string.Equals(Path.GetFileName(_currentSavedFilePath), "picture.png", StringComparison.OrdinalIgnoreCase))
                     {
-                        string oldImagePath = Path.Combine(_imagesFolder, _currentSavedFilePath);
-                        if(File.Exists(oldImagePath) && !File.Equals(destinationPath, oldImagePath))
+                        string oldImagePath = Path.Combine(_imagesFolder, Path.GetFileName(_currentSavedFilePath));
+                        if (File.Exists(oldImagePath) && !string.Equals(Path.GetFullPath(destinationPath), Path.GetFullPath(oldImagePath), StringComparison.OrdinalIgnoreCase))
                         {
                             File.Delete(oldImagePath);
                         }
@@ -126,14 +138,15 @@ namespace SalesToys.WIndow
                     {
                         encoder.Save(stream);
                     }
-                }
-                catch (Exception ex)
-                {
-                    Message.MessageHelper.ShowError($"Ошибка при сохранении изображения: {ex.Message}");
-                    return;
-                }
+                    }
+                    catch (Exception ex)
+                    {
+                        Message.MessageHelper.ShowError($"Ошибка при сохранении изображения: {ex.Message}");
+                        return;
+                    }
             }
             _currentProduct.Name = txtName.Text.Trim();
+            _currentProduct.Artikul = null;
             _currentProduct.Description = txtDescription.Text.Trim();
             _currentProduct.Image = string.IsNullOrWhiteSpace(txtImage.Text) ? null : txtImage.Text.Trim();
             _currentProduct.IDGategori = (int)cmbCategory.SelectedValue;
@@ -176,6 +189,19 @@ namespace SalesToys.WIndow
             };
             if(openFileDialog.ShowDialog() ==true)
             {
+                BitmapImage tempBitmap = new BitmapImage();
+                tempBitmap.BeginInit();
+                tempBitmap.UriSource = new Uri(openFileDialog.FileName);
+                tempBitmap.CacheOption = BitmapCacheOption.OnLoad;
+                tempBitmap.EndInit();
+
+                // Ограничение на размер изображения: максимум 300x200 пикселей
+                if (tempBitmap.PixelWidth > 300 || tempBitmap.PixelHeight > 200)
+                {
+                    Message.MessageHelper.ShowError(
+                        $"Размер изображения ({tempBitmap.PixelWidth}x{tempBitmap.PixelHeight} px) превышает допустимый лимит 300x200 пикселей. Выберите файл меньшего размера.");
+                    return;
+                }
                 _selectedNewFilePath = openFileDialog.FileName;
                 txtImage.Text = Path.GetFileName(_selectedNewFilePath);
                 DisplayImage(_selectedNewFilePath);

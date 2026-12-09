@@ -26,7 +26,7 @@ namespace SalesToys
         public System.DateTime DeliveryDate { get; set; }
         public int AddressPoint { get; set; }
         public int IDUsers { get; set; }
-        public int Kod { get; set; }
+        public Nullable<int> Kod { get; set; }
         public int IDStatus { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

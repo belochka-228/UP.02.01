@@ -11,8 +11,4 @@ namespace SalesToys
     {
         public static ToysEntities Context = new ToysEntities();
     }
-    public static class Manager
-    {
-        public static Frame MainFrame { get; set; }
-    }
 }

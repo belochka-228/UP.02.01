@@ -22,7 +22,6 @@ namespace SalesToys
         public MainWindow()
         {
             InitializeComponent();
-            Manager.MainFrame = MainFrame;
             MainFrame.Navigate(new LoginPage());
         }
         /// <summary>
