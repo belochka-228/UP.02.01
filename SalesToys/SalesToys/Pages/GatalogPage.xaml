@@ -53,7 +53,8 @@
                                 <TextBlock Text="{Binding Suppliers.Supplier, StringFormat=Поставщик: {0}}"/>
                                 <TextBlock Text="{Binding Manufacturers.Manufacturer, StringFormat=Производитель: {0}}"/>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{Binding Price, StringFormat=Цена: {0}}" Foreground="Red"
+                                    <TextBlock Text="Цена: "/>
+                                    <TextBlock Text="{Binding Price}" Foreground="Red"
                                                TextDecorations="Strikethrough"
                                                Loaded="OldPrice_Loaded"/>
                                     <TextBlock Foreground="Black"

@@ -95,9 +95,9 @@ namespace SalesToys.WIndow
                 return;
             }
 
-            if (!double.TryParse(txtDiscount.Text, out double discount) || discount < 0)
+            if (!double.TryParse(txtDiscount.Text, out double discount) || discount < 0 || discount >= 100)
             {
-                Message.MessageHelper.ShowError("Скидка должна быть числом не меньше 0");
+                Message.MessageHelper.ShowError("Скидка должна быть числом не меньше 0 и не больше 100");
                 return;
             }
 
