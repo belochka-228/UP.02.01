@@ -19,9 +19,6 @@ using SaleOfConstructionMaterials.WIndows;
 
 namespace SaleOfConstructionMaterials.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для GatalogPage.xaml
-    /// </summary>
     public partial class GatalogPage : Page
     {
         private List<Products> _allProducts = new List<Products>();
@@ -126,7 +123,7 @@ namespace SaleOfConstructionMaterials.Pages
             {
                 border.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#87CEEB"));
             }
-            else if (p.Discount > 17)
+            else if (p.Discount > 12)
             {
                 border.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFDEAD"));
             }

@@ -15,9 +15,6 @@ using System.Windows.Shapes;
 
 namespace SaleOfConstructionMaterials.WIndows
 {
-    /// <summary>
-    /// Логика взаимодействия для CrudOrders.xaml
-    /// </summary>
     public partial class CrudOrders : Window
     {
         private Orders _currentOrder;
@@ -49,7 +46,7 @@ namespace SaleOfConstructionMaterials.WIndows
             cmbPVZ.ItemsSource = Core.Context.PVZ.ToList();
         }
         /// <summary>
-        /// Заполняет элементы управления формы данными текущего заказа <c>_currentOrder</c>.
+        /// Заполняет элементы управления формы данными текущего заказа _currentOrder</c>.
         /// Если даты заказа или доставки не заданы, устанавливает значения по умолчанию 
         /// (сегодняшняя дата и +3 дня)
         /// </summary>
