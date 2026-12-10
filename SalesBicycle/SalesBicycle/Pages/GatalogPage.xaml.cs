@@ -18,9 +18,6 @@ using SalesBicycle.Window;
 
 namespace SalesBicycle.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для GatalogPage.xaml
-    /// </summary>
     public partial class GatalogPage : Page
     {
         private List<Products> _allProducts = new List<Products>();

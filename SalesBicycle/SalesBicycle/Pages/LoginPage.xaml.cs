@@ -16,9 +16,6 @@ using System.Windows.Shapes;
 
 namespace SalesBicycle.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для LoginPage.xaml
-    /// </summary>
     public partial class LoginPage : Page
     {
         public LoginPage()

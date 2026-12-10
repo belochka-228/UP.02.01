@@ -17,13 +17,10 @@ using System.Windows.Media.Imaging;
 
 namespace SalesBicycle.Window
 {
-    /// <summary>
-    /// Логика взаимодействия для CrudProduct.xaml
-    /// </summary>
     public partial class CrudProduct : System.Windows.Window
     {
-        private string _selectedNewFilePath = null; //путь к новому файлу
-        private string _currentSavedFilePath = null; //путь к текущему сохраненному файлу
+        private string _selectedNewFilePath = null;
+        private string _currentSavedFilePath = null;
         private readonly string _imagesFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Image");
         private Products _currentProduct;
         public CrudProduct(Products products)
@@ -198,7 +195,6 @@ namespace SalesBicycle.Window
                 tempBitmap.CacheOption = BitmapCacheOption.OnLoad;
                 tempBitmap.EndInit();
 
-                // Ограничение на размер изображения: максимум 300x200 пикселей
                 if (tempBitmap.PixelWidth > 300 || tempBitmap.PixelHeight > 200)
                 {
                     Message.MessageHelper.ShowError(

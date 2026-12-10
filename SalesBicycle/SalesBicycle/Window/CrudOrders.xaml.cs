@@ -15,9 +15,6 @@ using System.Windows.Shapes;
 
 namespace SalesBicycle.Window
 {
-    /// <summary>
-    /// Логика взаимодействия для CrudOrders.xaml
-    /// </summary>
     public partial class CrudOrders : System.Windows.Window
     {
         private Orders _currentOrder;

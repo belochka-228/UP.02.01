@@ -17,9 +17,6 @@ using System.Windows.Shapes;
 
 namespace SalesBicycle.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для OrdersPage.xaml
-    /// </summary>
     public partial class OrdersPage : Page
     {
         public OrdersPage()
