@@ -186,6 +186,7 @@
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>Model1.Designer.cs</LastGenOutput>
     </EntityDeploy>
+    <None Include="db\DemoStroy.bak" />
     <None Include="docs\Алгоритм разработки.pdf" />
     <None Include="docs\ДиаграммаПрецедентов.drawio" />
     <None Include="docs\ДиаграммаПрецедентов.pdf" />
