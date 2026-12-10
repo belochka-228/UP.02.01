@@ -41,7 +41,15 @@ namespace SalesBicycle
                 txtFIO.Text = UserData.users.FIO;
                 BtnExit.Visibility = Visibility.Visible;
             }
-            if (MainFrame.CanGoBack && !(e.Content is LoginPage) && !(e.Content is GatalogPage))
+            if (UserData.users != null && e.Content is GatalogPage)
+            {
+                btn_Back.Visibility = Visibility.Collapsed;
+            }
+            else if (e.Content is LoginPage)
+            {
+                btn_Back.Visibility = Visibility.Collapsed;
+            }
+            else if (MainFrame.CanGoBack)
             {
                 btn_Back.Visibility = Visibility.Visible;
             }

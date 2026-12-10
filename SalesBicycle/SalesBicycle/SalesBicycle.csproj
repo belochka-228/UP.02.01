@@ -190,6 +190,8 @@
     <None Include="docs\Алгоритм разработки.pdf" />
     <None Include="docs\ДиаграммаПрецедентов.drawio" />
     <None Include="docs\ДиаграммаПрецедентов.pdf" />
+    <None Include="docs\Скриншоты корректной работы системы Велосипеды.docx" />
+    <None Include="docs\Скриншоты корректной работы системы Велосипеды.pdf" />
     <None Include="docs\Тестовые Сценарии - Маркетплейс Велосипедов.docx" />
     <None Include="docs\Тестовые Сценарии - Маркетплейс Велосипедов.pdf" />
     <None Include="Model1.edmx.diagram">
