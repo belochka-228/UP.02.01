@@ -222,7 +222,7 @@
       <DependentUpon>Model1.edmx</DependentUpon>
       <LastGenOutput>Model1.cs</LastGenOutput>
     </Content>
-    <Resource Include="db\script.txt" />
+    <Content Include="db\script.sql" />
     <Content Include="Image\1.JPG">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
