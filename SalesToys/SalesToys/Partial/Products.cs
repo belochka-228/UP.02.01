@@ -10,8 +10,6 @@ namespace SalesToys
 {
     public partial class Products
     {
-        //public string ImagePath => string.IsNullOrEmpty(Image) ? "/Image/picture.png" : 
-        //    Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Image", Image);
         public BitmapImage CoverPath
         {
             get
