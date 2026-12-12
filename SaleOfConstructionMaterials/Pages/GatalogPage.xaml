@@ -21,6 +21,7 @@
             <TextBox x:Name="txtSource" Width="150" TextChanged="txtSource_TextChanged"/>
             <TextBlock Text="Отсортировать по: " Margin="5,0"/>
             <ComboBox x:Name="cmbPrice" Width="Auto" SelectionChanged="cmbPrice_SelectionChanged">
+                <ComboBoxItem>По умолчанию</ComboBoxItem>
                 <ComboBoxItem>Цене (Возрастание)</ComboBoxItem>
                 <ComboBoxItem>Цене (Убывание)</ComboBoxItem>
                 <ComboBoxItem>Количеству на складе (Возрастание)</ComboBoxItem>

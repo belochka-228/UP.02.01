@@ -67,7 +67,7 @@ namespace SaleOfConstructionMaterials.Pages
             SupplerName.Insert(0, "Все поставщики");
             cmbSupplier.ItemsSource = SupplerName;
             cmbSupplier.SelectedIndex = 0;
-
+            cmbPrice.SelectedIndex = 0;
             ApplyFilter();
         }
         public void ApplyFilter()
@@ -84,7 +84,7 @@ namespace SaleOfConstructionMaterials.Pages
                     return SearceWords.All(word => combinedText.Contains(word));
                 });
             }
-            if (!string.IsNullOrWhiteSpace(Sort))
+            if (!string.IsNullOrWhiteSpace(Sort) || Sort != "По умолчанию")
             {
                 switch (Sort)
                 {

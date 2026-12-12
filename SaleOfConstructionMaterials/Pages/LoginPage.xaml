@@ -13,6 +13,7 @@
     <Grid Margin="10">
         <Border CornerRadius="10" Background="{StaticResource BrushSecondaryBackground}" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="10">
             <StackPanel Orientation="Vertical">
+                <Image Source="/Image/icon.png" Width="100"/>
                 <TextBlock Text="Введите логин"/>
                 <TextBox x:Name="txtLogin" Width="200"/>
                 <TextBlock Text="Введите пароль"/>
