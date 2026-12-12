@@ -66,6 +66,7 @@ namespace SalesBicycle.Pages
             SupplerName.Insert(0, "Все поставщики");
             cmbSupplier.ItemsSource = SupplerName;
             cmbSupplier.SelectedIndex = 0;
+            cmbPrice.SelectedIndex = 0;
 
             ApplyFilter();
         }
@@ -83,7 +84,7 @@ namespace SalesBicycle.Pages
                     return SearceWords.All(word => combinedText.Contains(word));
                 });
             }
-            if (!string.IsNullOrWhiteSpace(Sort))
+            if (!string.IsNullOrWhiteSpace(Sort) || Sort != "По умолчанию")
             {
                 switch (Sort)
                 {
