@@ -121,11 +121,11 @@ namespace SaleOfConstructionMaterials.Pages
 
             if (p.Quantity == 0)
             {
-                border.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#87CEEB"));
+                border.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#ADD8E6"));
             }
             else if (p.Discount > 12)
             {
-                border.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFDEAD"));
+                border.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F4A460"));
             }
             else
             {
